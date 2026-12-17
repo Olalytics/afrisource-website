@@ -1,0 +1,84 @@
+/* Afrisource Data Systems Ltd — site styles */
+:root{
+  color-scheme:light dark;
+  --navy:#0b2545;--navy2:#13315c;--teal:#13a89e;--teal-ink:light-dark(#0c7a73,#4fd1c5);--sky:#8fd3ff;
+  --bg:light-dark(#ffffff,#08182e);--bg2:light-dark(#f2f6f9,#0c2240);--ink:light-dark(#0f1b2a,#e8eef5);
+  --mute:light-dark(#4d5b6b,#a9b7c7);--line:light-dark(#dbe3ea,#1d3555);--card:light-dark(#ffffff,#0f2746);
+  --head:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:var(--teal-ink)}a:hover{color:var(--teal)}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,104px)}
+.alt{background:var(--bg2)}
+.lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--mute)}
+.kicker{display:block;font-weight:600;color:var(--teal-ink);margin-bottom:.6em}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--teal);color:#fff;padding:10px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.pri{background:var(--teal);color:#04221f}.btn.pri:hover{background:#19c2b6;color:#04221f}
+.btn.ghost{border-color:currentColor;color:inherit}.btn.ghost:hover{background:rgba(255,255,255,.08);color:inherit}
+.soon{display:inline-block;font:600 11.5px/1 var(--body);padding:4px 7px;border-radius:999px;background:rgba(19,168,158,.16);color:var(--teal-ink);vertical-align:middle;margin-left:6px;white-space:nowrap}
+.on .soon{display:none}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:800 17px/1.1 var(--head);margin-right:auto}
+.brand small{display:block;font:500 11.5px/1.2 var(--body);color:#9fb6cc;letter-spacing:.01em}
+.brand svg{width:38px;height:38px;flex:none}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a,.nav summary{color:#dbe6f1;text-decoration:none;font-weight:500;font-size:15px;padding:10px 11px;border-radius:8px;cursor:pointer;list-style:none}
+.nav a:hover,.nav summary:hover,.nav a[aria-current]{color:#fff;background:rgba(255,255,255,.07)}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-3px);margin-left:8px}
+.nav details{position:relative}
+.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:290px;background:#fff;color:#0f1b2a;border-radius:14px;padding:8px;box-shadow:0 20px 50px rgba(4,16,32,.28)}
+.menu a{display:block;color:#0f1b2a;padding:10px 12px}
+.menu a:hover{background:#eef4f8;color:#0f1b2a}
+.menu a span{display:block;font-size:13px;color:#5b6876;font-weight:400}
+.nav .cta{margin-left:8px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px}
+.burger{display:none;background:none;border:0;color:#fff;width:46px;height:46px;border-radius:10px;cursor:pointer}
+.burger:hover{background:rgba(255,255,255,.08)}
+@media(max-width:980px){
+  .burger{display:inline-grid;place-items:center}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 20px;border-top:1px solid rgba(255,255,255,.08);max-height:calc(100vh - 72px);overflow:auto}
+  .nav.open{display:flex}
+  .nav a,.nav summary{padding:13px 8px;font-size:16px}
+  .menu{position:static;box-shadow:none;background:rgba(255,255,255,.05);min-width:0}
+  .menu a{color:#dbe6f1}.menu a:hover{background:rgba(255,255,255,.08);color:#fff}.menu a span{color:#9fb6cc}
+  .nav .cta{margin:10px 0 0;text-align:center}
+}
+
+/* footer */
+.foot{background:var(--navy);color:#b9c9da;font-size:15px}
+.foot .wrap{padding-block:64px 28px}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:36px}
+.foot h4{font:700 15px var(--head);color:#fff;margin:0 0 12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{color:#b9c9da;text-decoration:none}.foot a:hover{color:#fff}
+.foot .brand{margin-bottom:14px}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13.5px;color:#8fa6bd}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+
+/* simple inner pages */
+.page-hero{background:var(--navy);color:#fff}
+.page-hero .wrap{padding-block:clamp(56px,8vw,96px)}
+.page-hero p{color:#c3d3e3}
+.prose{max-width:760px}
+.prose h2{font-size:24px;margin-top:1.6em}
+.prose li{margin-bottom:.4em}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.top .soon,.foot .soon{background:rgba(79,209,197,.18);color:#8ff0e6}
