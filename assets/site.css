@@ -62,7 +62,7 @@ p{margin:0 0 1em;max-width:66ch}
 }
 
 /* footer */
-.foot{background:var(--navy);color:#b9c9da;font-size:15px}
+.foot{background:var(--navy);color:#b9c9da;font-size:15px;border-top:1px solid rgba(255,255,255,.08)}
 .foot .wrap{padding-block:64px 28px}
 .fgrid{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:36px}
 .foot h4{font:700 15px var(--head);color:#fff;margin:0 0 12px}
